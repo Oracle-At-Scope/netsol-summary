@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meeting Summary — AI Readiness to ROI: APAC Financial Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:         #F7F5F1;
+    --surface:    #FFFFFF;
+    --border:     #E2DDD5;
+    --text:       #1C1916;
+    --text-muted: #7A7066;
+    --accent:     #1A6B5A;
+    --accent-light: #EAF4F1;
+    --accent-mid:   #C6E4DC;
+    --warn:       #B45309;
+    --warn-light: #FEF3C7;
+
+    /* Speaker palette */
+    --dario:  #1A6B5A;
+    --eva:    #7C3AED;
+    --farouk: #C05621;
+    --van:    #1D4ED8;
+
+    --radius: 8px;
+    --transition: 0.22s ease;
+    --shadow: 0 1px 4px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.05);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+
+  /* ─── LAYOUT ─────────────────────────────── */
+  .layout {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    grid-template-rows: auto 1fr;
+    min-height: 100vh;
+  }
+
+  /* ─── HEADER ─────────────────────────────── */
+  header {
+    grid-column: 1 / -1;
+    background: var(--text);
+    color: #fff;
+    padding: 28px 40px 24px;
+    border-bottom: 3px solid var(--accent);
+  }
+  .header-inner { max-width: 1100px; }
+  .meeting-label {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-mid);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  header h1 {
+    font-family: 'Lora', serif;
+    font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+    font-weight: 700;
+    line-height: 1.25;
+    color: #fff;
+    max-width: 780px;
+    margin-bottom: 14px;
+  }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    align-items: center;
+  }
+  .meta-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #B8B0A6;
+  }
+  .meta-item svg { opacity: 0.7; flex-shrink: 0; }
+  .meta-item strong { color: #E8E3DC; }
+
+  /* ─── SIDEBAR ─────────────────────────────── */
+  .sidebar {
+    grid-row: 2;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 24px 0 40px;
+  }
+  .sidebar-label {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-weight: 600;
+    padding: 0 20px 10px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 8px;
+  }
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 20px;
+    font-size: 13px;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color var(--transition), background var(--transition);
+    line-height: 1.3;
+  }
+  .nav-link:hover { background: var(--bg); color: var(--text); }
+  .nav-link.active { color: var(--accent); font-weight: 600; background: var(--accent-light); }
+  .nav-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    flex-shrink: 0;
+    opacity: 0.6;
+  }
+
+  /* Search in sidebar */
+  .search-wrap {
+    padding: 0 14px 16px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 8px;
+  }
+  .search-input {
+    width: 100%;
+    padding: 7px 10px 7px 32px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+    transition: border-color var(--transition);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%237A7066' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 10px center;
+  }
+  .search-input:focus { border-color: var(--accent); }
+  .search-count {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 5px;
+    padding-left: 2px;
+    min-height: 16px;
+  }
+  mark.highlight {
+    background: #FBBF24;
+    color: var(--text);
+    border-radius: 2px;
+    padding: 0 1px;
+  }
+
+  /* ─── MAIN ─────────────────────────────── */
+  main {
+    grid-row: 2;
+    padding: 36px 48px 80px;
+    max-width: 860px;
+    min-width: 0;
+  }
+
+  /* ─── EXEC SUMMARY ─────────────────────────────── */
+  .exec-summary {
+    background: var(--accent);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .exec-summary::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.07);
+  }
+  .exec-summary-label {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 600;
+    opacity: 0.75;
+    margin-bottom: 10px;
+  }
+  .exec-summary p {
+    font-family: 'Lora', serif;
+    font-size: 1rem;
+    line-height: 1.7;
+    opacity: 0.95;
+  }
+  .exec-summary p + p { margin-top: 8px; }
+
+  /* ─── SECTIONS ─────────────────────────────── */
+  .section {
+    margin-bottom: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 22px;
+    cursor: pointer;
+    user-select: none;
+    transition: background var(--transition);
+    gap: 12px;
+  }
+  .section-header:hover { background: var(--bg); }
+  .section-title-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .section-icon {
+    width: 34px; height: 34px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 16px;
+  }
+  .section h2 {
+    font-family: 'Lora', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .section-count {
+    font-size: 11px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2px 9px;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .chevron {
+    transition: transform var(--transition);
+    flex-shrink: 0;
+    color: var(--text-muted);
+  }
+  .section.open .chevron { transform: rotate(180deg); }
+  .section-body {
+    display: none;
+    padding: 0 22px 22px;
+    border-top: 1px solid var(--border);
+  }
+  .section.open .section-body { display: block; }
+
+  /* ─── ACTION ITEMS TABLE ─────────────────────────────── */
+  .action-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    margin-top: 14px;
+  }
+  .action-table thead th {
+    text-align: left;
+    padding: 9px 12px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+  .action-table tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background var(--transition);
+  }
+  .action-table tbody tr:last-child { border-bottom: none; }
+  .action-table tbody tr:hover { background: var(--bg); }
+  .action-table td { padding: 11px 12px; vertical-align: top; }
+  .checkbox-cell { width: 30px; }
+  .action-check {
+    width: 17px; height: 17px;
+    border: 2px solid var(--border);
+    border-radius: 4px;
+    display: block;
+    cursor: pointer;
+    transition: border-color var(--transition), background var(--transition);
+    position: relative;
+  }
+  .action-check.checked {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .action-check.checked::after {
+    content: '';
+    position: absolute;
+    top: 1px; left: 4px;
+    width: 6px; height: 10px;
+    border: 2px solid #fff;
+    border-top: none;
+    border-left: none;
+    transform: rotate(45deg);
+  }
+  .action-text { font-size: 13.5px; }
+  .action-text.done { text-decoration: line-through; color: var(--text-muted); }
+  .owner-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .due-cell { color: var(--text-muted); font-size: 12.5px; }
+
+  /* ─── TOPICS ─────────────────────────────── */
+  .topic + .topic { margin-top: 18px; }
+  .topic-heading {
+    font-family: 'Lora', serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--accent-light);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .topic-heading::after {
+    content: '›';
+    font-size: 1.1rem;
+    margin-left: auto;
+    transition: transform var(--transition);
+    color: var(--text-muted);
+  }
+  .topic-heading.open::after { transform: rotate(90deg); }
+  .topic-summary {
+    font-size: 13.5px;
+    color: var(--text);
+    line-height: 1.7;
+  }
+  .topic-detail {
+    display: none;
+    margin-top: 10px;
+  }
+  .topic-detail.open { display: block; }
+  .transcript-excerpt {
+    background: var(--bg);
+    border-left: 3px solid var(--border);
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--text-muted);
+    font-style: italic;
+    border-radius: 0 4px 4px 0;
+    margin-top: 8px;
+    line-height: 1.6;
+  }
+  .read-more-btn {
+    background: none;
+    border: none;
+    color: var(--accent);
+    font-size: 12.5px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 4px 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 6px;
+    letter-spacing: 0.02em;
+  }
+  .read-more-btn:hover { text-decoration: underline; }
+
+  /* ─── SPEAKERS ─────────────────────────────── */
+  .speaker-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 3px;
+  }
+  .speaker-dario { background: #D1FAE5; color: var(--dario); }
+  .speaker-eva   { background: #EDE9FE; color: var(--eva); }
+  .speaker-farouk{ background: #FEF3C7; color: var(--farouk); }
+  .speaker-van   { background: #DBEAFE; color: var(--van); }
+  .speaker-label { font-size: 11px; font-weight: 600; }
+
+  /* ─── QUOTES ─────────────────────────────── */
+  .quote-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .quote-card {
+    background: var(--bg);
+    border-radius: 6px;
+    padding: 16px 18px;
+    border: 1px solid var(--border);
+    position: relative;
+  }
+  .quote-mark {
+    font-family: 'Lora', serif;
+    font-size: 3rem;
+    line-height: 0.7;
+    color: var(--border);
+    position: absolute;
+    top: 12px; left: 14px;
+  }
+  .quote-text {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--text);
+    margin-top: 14px;
+    padding-top: 4px;
+  }
+  .quote-attr {
+    margin-top: 10px;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* ─── OPEN QUESTIONS ─────────────────────────────── */
+  .question-list { list-style: none; margin-top: 14px; }
+  .question-list li {
+    display: flex;
+    gap: 10px;
+    padding: 11px 14px;
+    border-radius: 6px;
+    background: var(--warn-light);
+    border: 1px solid #FDE68A;
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+  .question-list li + li { margin-top: 8px; }
+  .q-icon { flex-shrink: 0; font-size: 15px; }
+
+  /* ─── ATTENDEES ─────────────────────────────── */
+  .attendee-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .attendee-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+  }
+  .attendee-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .attendee-name { font-weight: 600; }
+  .attendee-role { font-size: 12px; color: var(--text-muted); }
+
+  /* ─── CASE STUDIES ─────────────────────────────── */
+  .case-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .case-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    background: var(--bg);
+  }
+  .case-name {
+    font-weight: 700;
+    font-size: 13.5px;
+    color: var(--text);
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .case-tag {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: var(--accent-light);
+    color: var(--accent);
+    border-radius: 3px;
+    padding: 1px 6px;
+  }
+  .case-points {
+    list-style: none;
+    margin-top: 8px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+  .case-points li::before {
+    content: '→ ';
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .case-points li + li { margin-top: 4px; }
+
+  /* ─── DECISIONS ─────────────────────────────── */
+  .decision-list { list-style: none; margin-top: 14px; }
+  .decision-item {
+    display: flex;
+    gap: 12px;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+  .decision-item:last-child { border-bottom: none; }
+  .decision-num {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ─── AMBIGUOUS NOTE ─────────────────────────────── */
+  .ambiguous {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    background: #FEF9C3;
+    border: 1px solid #FDE68A;
+    border-radius: 3px;
+    padding: 1px 7px;
+    color: #92400E;
+    font-weight: 600;
+    vertical-align: middle;
+    margin-left: 4px;
+  }
+
+  /* ─── FRAMEWORK BOX ─────────────────────────────── */
+  .framework-visual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 14px 0 10px;
+  }
+  .fw-card {
+    padding: 12px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    border: 1px solid;
+  }
+  .fw-card .fw-title { font-weight: 700; margin-bottom: 4px; font-size: 12.5px; }
+  .fw-card .fw-desc { font-size: 12px; line-height: 1.5; }
+  .fw-do { background: #F0FDF4; border-color: #86EFAC; color: #166534; }
+  .fw-dont { background: #FFF1F2; border-color: #FECDD3; color: #881337; }
+  .fw-strategic { background: var(--accent-light); border-color: var(--accent-mid); color: #134E4A; }
+  .fw-low { background: #FFFBEB; border-color: #FDE68A; color: #78350F; }
+
+  /* ─── MOBILE ─────────────────────────────── */
+  .mobile-toc-btn {
+    display: none;
+    position: fixed;
+    bottom: 24px; right: 24px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    padding: 12px 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(26,107,90,0.35);
+    z-index: 100;
+    gap: 6px;
+    align-items: center;
+  }
+  .toc-drawer {
+    display: none;
+    position: fixed;
+    bottom: 80px; right: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 0;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+    z-index: 99;
+    min-width: 230px;
+  }
+  .toc-drawer.open { display: block; }
+  .toc-drawer a {
+    display: block;
+    padding: 8px 18px;
+    font-size: 13px;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .toc-drawer a:hover { background: var(--bg); color: var(--accent); }
+
+  @media (max-width: 860px) {
+    .layout {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto auto 1fr;
+    }
+    .sidebar { display: none; }
+    main { padding: 24px 20px 80px; }
+    .quote-grid, .case-grid { grid-template-columns: 1fr; }
+    .framework-visual { grid-template-columns: 1fr; }
+    .mobile-toc-btn { display: flex; }
+  }
+
+  /* ─── UTILITIES ─────────────────────────────── */
+  .mt-12 { margin-top: 12px; }
+  .mt-8  { margin-top: 8px; }
+  .section-body p {
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--text);
+  }
+  .section-body p + p { margin-top: 8px; }
+  .body-note {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: var(--bg);
+    border-radius: 5px;
+    border-left: 3px solid var(--border);
+  }
+
+  /* Pill tags */
+  .pill {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin-right: 4px;
+    margin-bottom: 2px;
+  }
+
+  /* Progress bar for time */
+  .progress-bar-wrap {
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    margin-top: 6px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+<!-- ─── HEADER ─── -->
+<header>
+  <div class="header-inner">
+    <div class="meeting-label">Meeting Summary · NETSOL Technologies Webinar</div>
+    <h1>From AI Readiness to ROI: Scaling Enterprise AI in APAC Financial Services</h1>
+    <div class="meta-row">
+      <div class="meta-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <strong>20 May 2026</strong>
+      </div>
+      <div class="meta-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <strong>~53 minutes</strong>
+      </div>
+      <div class="meta-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <strong>4 speakers</strong> · Webinar audience
+      </div>
+      <div class="meta-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m2 12 20 0M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        APAC · Financial Services
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ─── SIDEBAR ─── -->
+<aside class="sidebar">
+  <div class="sidebar-label">Contents</div>
+  <div class="search-wrap">
+    <input type="text" class="search-input" id="searchInput" placeholder="Search transcript…" autocomplete="off">
+    <div class="search-count" id="searchCount"></div>
+  </div>
+  <nav id="toc">
+    <a href="#exec" class="nav-link active"><span class="nav-dot"></span>Executive Summary</a>
+    <a href="#attendees" class="nav-link"><span class="nav-dot"></span>Attendees</a>
+    <a href="#decisions" class="nav-link"><span class="nav-dot"></span>Key Decisions</a>
+    <a href="#actions" class="nav-link"><span class="nav-dot"></span>Action Items</a>
+    <a href="#topics" class="nav-link"><span class="nav-dot"></span>Discussion Topics</a>
+    <a href="#casestudies" class="nav-link"><span class="nav-dot"></span>Case Studies</a>
+    <a href="#quotes" class="nav-link"><span class="nav-dot"></span>Notable Quotes</a>
+    <a href="#openqs" class="nav-link"><span class="nav-dot"></span>Open Questions</a>
+  </nav>
+</aside>
+
+<!-- ─── MAIN ─── -->
+<main id="main">
+
+  <!-- Executive Summary -->
+  <div class="exec-summary" id="exec">
+    <div class="exec-summary-label">Executive Summary</div>
+    <p>A NETSOL Technologies webinar brought together three practitioners — Dario, Eva, and Farouk — to address why most APAC financial institutions are generating AI activity but not yet AI ROI. The conversation diagnosed a gap between shallow, unfocused investment and the strategic, governed deployment needed to change operating models.</p>
+    <p>Speakers presented a framework spanning AI readiness, a cost-to-revenue-to-risk value chain, and a prioritization matrix (low-hanging fruit vs. strategic wins), then grounded the theory in six real APAC case studies. The session closed with a Q&A covering outcome-based pricing, compliance validation gates, and measuring productivity beyond hours.</p>
+  </div>
+
+  <!-- Attendees -->
+  <div class="section open" id="attendees">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-title-row">
+        <div class="section-icon" style="background:#EAF4F1;">👥</div>
+        <h2>Attendees & Roles</h2>
+      </div>
+      <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="section-body">
+      <div class="attendee-list">
+        <div class="attendee-card">
+          <div class="attendee-avatar" style="background:var(--dario);">D</div>
+          <div>
+            <div class="attendee-name">Dario</div>
+            <div class="attendee-role">AI Strategy Lead, NETSOL <span class="ambiguous">surname not stated</span></div>
+          </div>
+        </div>
+        <div class="attendee-card">
+          <div class="attendee-avatar" style="background:var(--eva);">E</div>
+          <div>
+            <div class="attendee-name">Eva</div>
+            <div class="attendee-role">APAC Presenter / Host, NETSOL <span class="ambiguous">surname not stated</span></div>
+          </div>
+        </div>
+        <div class="attendee-card">
+          <div class="attendee-avatar" style="background:var(--farouk);">F</div>
+          <div>
+            <div class="attendee-name">Farouk</div>
+            <div class="attendee-role">Delivery / Solutions Lead, NETSOL</div>
+          </div>
+        </div>
+        <div class="attendee-card">
+          <div class="attendee-avatar" style="background:var(--van);">V</div>
+          <div>
+            <div class="attendee-name">Van</div>
+            <div class="attendee-role">Opening presenter <span class="ambiguous">minimal transcript presence</span></div>
+          </div>
+        </div>
+        <div class="attendee-card">
+          <div class="attendee-avatar" style="background:#94A3B8;">?</div>
+          <div>
+            <div class="attendee-name">Diana</div>
+            <div class="attendee-role">Q&A moderator <span class="ambiguous">role unclear from transcript</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="body-note mt-12">Webinar audience size not stated. Audience submitted poll responses and chat questions; individual attendees not identified in the transcript.</p>
+    </div>
+  </div>
+
+  <!-- Key Decisions -->
+  <div class="section open" id="decisions">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-title-row">
+        <div class="section-icon" style="background:#D1FAE5;">✅</div>
+        <h2>Key Decisions & Positions</h2>
+        <span class="section-count">6 items</span>
+      </div>
+      <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="section-body">
+      <ul class="decision-list">
+        <li class="decision-item">
+          <div class="decision-num">1</div>
+          <div><strong>AI strategy must precede AI investment.</strong> The firm's position is that organisations should define where they have a "right to win" with AI before committing budget — the same way business strategy works. <span class="speaker-tag speaker-dario">Dario</span></div>
+        </li>
+        <li class="decision-item">
+          <div class="decision-num">2</div>
+          <div><strong>60–70 % low-hanging fruit, 20–30 % strategic wins.</strong> The recommended portfolio split for AI initiatives to sustain board confidence while building long-term differentiation. <span class="speaker-tag speaker-dario">Dario</span></div>
+        </li>
+        <li class="decision-item">
+          <div class="decision-num">3</div>
+          <div><strong>Governance by design, not after the fact.</strong> Compliance and risk guardrails must be embedded from the start, not retrofitted. Explicitly stated as a first principle in the execution framework. <span class="speaker-tag speaker-dario">Dario</span></div>
+        </li>
+        <li class="decision-item">
+          <div class="decision-num">4</div>
+          <div><strong>Human-in-the-loop is non-negotiable for high-stakes decisions.</strong> For credit decisions and other critical workflows, AI surfaces data and simplifies decisions; the human takes the final call. <span class="speaker-tag speaker-eva">Eva</span></div>
+        </li>
+        <li class="decision-item">
+          <div class="decision-num">5</div>
+          <div><strong>Outcome-based pricing is the emerging commercial model.</strong> Charging per outcome (value created) rather than per hour/seat is seen as preferable for both client confidence and vendor flexibility. <span class="speaker-tag speaker-dario">Dario</span></div>
+        </li>
+        <li class="decision-item">
+          <div class="decision-num">6</div>
+          <div><strong>Measure productivity by business KPIs, not hours.</strong> Track bug rate, feature velocity, deployment tempo — not time saved — to quantify AI productivity gains. <span class="speaker-tag speaker-dario">Dario</span></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Action Items -->
+  <div class="section open" id="actions">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-title-row">
+        <div class="section-icon" style="background:#DBEAFE;">📋</div>
+        <h2>Action Items</h2>
+        <span class="section-count">3 items</span>
+      </div>
+      <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="section-body">
+      <table class="action-table">
+        <thead>
+          <tr>
+            <th class="checkbox-cell"></th>
+            <th>Action</th>
+            <th>Owner</th>
+            <th>Due</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="checkbox-cell"><span class="action-check" onclick="toggleCheck(this)"></span></td>
+            <td><span class="action-text">Download and share the ebook: <em>"Data Chaos to AI Readiness"</em> — link distributed with webinar recording.</span></td>
+            <td><span class="owner-badge" style="background:#EDE9FE;color:#5B21B6;">Audience</span></td>
+            <td class="due-cell">No date stated</td>
+          </tr>
+          <tr>
+            <td class="checkbox-cell"><span class="action-check" onclick="toggleCheck(this)"></span></td>
+            <td><span class="action-text">Submit feedback via QR code scan shared at end of webinar (unlocks ebook download).</span></td>
+            <td><span class="owner-badge" style="background:#EDE9FE;color:#5B21B6;">Audience</span></td>
+            <td class="due-cell">No date stated</td>
+          </tr>
+          <tr>
+            <td class="checkbox-cell"><span class="action-check" onclick="toggleCheck(this)"></span></td>
+            <td><span class="action-text">Follow-up conversations with NETSOL — contact link provided in webinar materials. Questions not addressed in Q&A can be submitted separately.</span></td>
+            <td><span class="owner-badge" style="background:#D1FAE5;color:#065F46;">NETSOL</span></td>
+            <td class="due-cell">Ongoing</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="body-note mt-12">⚠️ No specific owner names or due dates were assigned during the session for audience-facing actions.</p>
+    </div>
+  </div>
+
+  <!-- Discussion Topics -->
+  <div class="section open" id="topics">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-title-row">
+        <div class="section-icon" style="background:#FEF3C7;">💬</div>
+        <h2>Discussion Topics</h2>
+        <span class="section-count">6 themes</span>
+      </div>
+      <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="section-body">
+
+      <div class="topic">
+        <div class="topic-heading" onclick="toggleTopic(this)">1 · The Core Problem: Investment Without ROI</div>
+        <div class="topic-summary">Most organisations already have AI budgets and some pilots running, but the investment is insufficiently strategic, producing shallow adoption that doesn't change the operating model. The board has shifted from "should we start?" to "what ROI are we seeing?" — and few companies can answer convincingly.</div>
+        <button class="read-more-btn" onclick="toggleDetail(this)">Read more ›</button>
+        <div class="topic-detail">
+          <div class="transcript-excerpt">
+            <span class="speaker-tag speaker-dario">Dario</span> [~07:00]: "The question is no longer can we get started with AI, but it's really what value, what ROI are we realizing from the initiatives that we have already got going… adoption, if it lacks a strategic investment, unfortunately, it tends to be very shallow and it doesn't really translate into a different operating model in 2026."
+          </div>
+          <div class="transcript-excerpt mt-8">
+            Poll results (audience-submitted, partial): identified blockers included — identifying the right AI use case, moving pilots to production, scaling adoption, change management, and integrating AI into existing systems.
+          </div>
+        </div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-heading" onclick="toggleTopic(this)">2 · The Strategy–Execution–People Triangle</div>
+        <div class="topic-summary">Dario presented a three-layer model: Strategy (where do you play, where do you have a right to win with AI?), Execution (governance by design, integration of legacy systems, data foundations), and People (product managers, AI strategists, and critically, frontline staff who surface use cases bottom-up).</div>
+        <button class="read-more-btn" onclick="toggleDetail(this)">Read more ›</button>
+        <div class="topic-detail">
+          <div class="transcript-excerpt">
+            <span class="speaker-tag speaker-dario">Dario</span> [~08:30]: "The same way as any company has always had a business strategy and it focuses on where they want to play… it's exactly the same with AI. You should be asking yourself, what exactly does AI do for us today that can deliver an outcome that no other solutions can or have been able to in the past."
+          </div>
+          <div class="transcript-excerpt mt-8">
+            On integration: <span class="speaker-tag speaker-eva">Eva</span> added that integration is key not just for data merging but for reducing friction in customer journeys — onboarding, KYC, fraud checks — enabling a true 360° customer view.
+          </div>
+        </div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-heading" onclick="toggleTopic(this)">3 · The Value Chain: Cost → Revenue → Customer Experience → Risk</div>
+        <div class="topic-summary">The framework maps AI opportunities across four business levers. Cost reduction via automation is the most common starting point, but revenue growth is where the real ceiling-less upside lies. Customer experience (personalisation with a 360° data lake) and risk reduction (e.g., EV depreciation modelling) complete the picture.</div>
+        <button class="read-more-btn" onclick="toggleDetail(this)">Read more ›</button>
+        <div class="topic-detail">
+          <div class="transcript-excerpt">
+            <span class="speaker-tag speaker-dario">Dario</span> [~12:30]: "You can only operate in efficiency so much, but you cannot completely drive costs to zero. What you can do absolutely, instead, is push revenue as far as you want, as high as you want, when you have the right ideas and the right implementation."
+          </div>
+          <div class="transcript-excerpt mt-8">
+            <span class="speaker-tag speaker-eva">Eva</span> on customer experience [~13:00]: "We can actually fuse those data into one single data lake and then welcome the customer with a highly personalised offering without really going into like a creepy mode." <em>(auto-finance context)</em>
+          </div>
+          <div class="transcript-excerpt mt-8">
+            <span class="speaker-tag speaker-eva">Eva</span> on risk [~14:00]: Referenced EV depreciation analytics as an example of AI improving asset risk modelling in auto-leasing — "creating models that are more reliable than what we've seen in the past."
+          </div>
+        </div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-heading" onclick="toggleTopic(this)">4 · Prioritisation: The Value × Visibility Matrix</div>
+        <div class="topic-summary">A two-axis framework (value vs. visibility/feasibility) guides what to build and — equally important — what not to build. Low-value + low-feasibility items should be explicitly ruled out. The ideal mix is roughly 60–70% low-hanging fruit (3–6 month delivery) and 20–30% longer-horizon strategic wins.</div>
+        <button class="read-more-btn" onclick="toggleDetail(this)">Read more ›</button>
+        <div class="topic-detail">
+          <div class="framework-visual">
+            <div class="fw-card fw-strategic">
+              <div class="fw-title">🎯 Strategic Wins (~20–30%)</div>
+              <div class="fw-desc">High value, longer timeline. AI platforms, core transformation. Key differentiators. Keep board engaged with occasional milestone updates.</div>
+            </div>
+            <div class="fw-card fw-low">
+              <div class="fw-title">🍎 Low-Hanging Fruit (~60–70%)</div>
+              <div class="fw-desc">Reasonable value, deliverable in 3–6 months. Sustains momentum and proves the business case incrementally.</div>
+            </div>
+            <div class="fw-card fw-do">
+              <div class="fw-title">✅ High Value + High Feasibility</div>
+              <div class="fw-desc">Pursue. These are the core workload — focus delivery resources here first.</div>
+            </div>
+            <div class="fw-card fw-dont">
+              <div class="fw-title">🚫 Low Value + Low Feasibility</div>
+              <div class="fw-desc">Explicitly eliminate. Map them out so the team can say with certainty "we're not going there."</div>
+            </div>
+          </div>
+          <div class="transcript-excerpt">
+            <span class="speaker-tag speaker-dario">Dario</span> [~16:20]: "It's very tempting to only focus on what to build, but I like to put exactly the same amount of emphasis on what not to build because ultimately this is what strategy is all about."
+          </div>
+        </div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-heading" onclick="toggleTopic(this)">5 · The Pilot-to-Production Gap</div>
+        <div class="topic-summary">One of the most common failure modes is treating a successful controlled-environment pilot as a validated enterprise solution. Real-world complexity — regulatory requirements, live integrations, scale, data quality — fundamentally changes system behaviour. Pilots must progressively increase complexity and must prove the business case, not just the technology.</div>
+        <button class="read-more-btn" onclick="toggleDetail(this)">Read more ›</button>
+        <div class="topic-detail">
+          <div class="transcript-excerpt">
+            <span class="speaker-tag speaker-farouk">Farouk</span> [~19:33]: "The objective of the pilot should not be simply to prove a technology or that it works. It should be to prove the business case, the operational fit of the business case, how the business case or the model will be governed, as well as the hardest one — measurable value."
+          </div>
+          <p class="mt-8" style="font-size:13px;">Pre-scaling validation checklist raised by Farouk:</p>
+          <ul style="font-size:13px;padding-left:20px;margin-top:6px;color:var(--text);line-height:1.8;">
+            <li>Is the problem clearly defined?</li>
+            <li>Is the data available and accessible?</li>
+            <li>Are workflows defined within the problem scope?</li>
+            <li>Is there executive ownership for risk and compliance sign-off?</li>
+            <li>What is the expected ROI? (NETSOL uses 40 years of historical project data to benchmark)</li>
+            <li>What are the change management / user-adoption risks?</li>
+            <li>Are integration dependencies and data quality requirements mapped?</li>
+            <li>Has scalability been stress-tested (10 users → 10,000 users; month-end peaks)?</li>
+          </ul>
+          <div class="transcript-excerpt mt-8">
+            <span class="speaker-tag speaker-farouk">Farouk</span> [~23:16]: "In many organisations, AI scaling is now becoming much more about change management [and] governance, than about technology itself."
+          </div>
+        </div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-heading" onclick="toggleTopic(this)">6 · Evaluations, Compliance Validation & Economic Disruption</div>
+        <div class="topic-summary">In the Q&A, three interconnected themes emerged: (a) evaluations using subject-matter experts — not just model benchmarks — are now the dominant validation method; (b) AI shifts audits from sampling to 100% transaction review, which either cuts costs (clean data) or multiplies costs (messy data); and (c) pricing models are being disrupted toward outcome-based arrangements.</div>
+        <button class="read-more-btn" onclick="toggleDetail(this)">Read more ›</button>
+        <div class="topic-detail">
+          <div class="transcript-excerpt">
+            <span class="speaker-tag speaker-dario">Dario</span> [~48:00]: "If you're working on a financial analysis use case, I would strongly suggest that you get a financial analyst in your team to review the outputs produced by the LLM, note them in a systematic way. And as you change the knowledge base, the rules, the harness around the AI system, then you should see a marked improvement in some of the metrics that you're tracking."
+          </div>
+          <div class="transcript-excerpt mt-8">
+            <span class="speaker-tag speaker-eva">Eva</span> [~50:00]: Cited major Big Four audit firms demanding double-digit fee reductions from auditors on the basis that AI automates data analysis. The catch: "If your systems are fragmented and full of data chaos, the AI will immediately expose it by flagging thousands of anomalies… instead of saving money, you end up paying premium rates for a human auditor to manually investigate the mess."
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Case Studies -->
+  <div class="section" id="casestudies">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-title-row">
+        <div class="section-icon" style="background:#EDE9FE;">🏦</div>
+        <h2>APAC Case Studies</h2>
+        <span class="section-count">6 organisations</span>
+      </div>
+      <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="section-body">
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:4px;">Presented by Eva and Farouk. Details sourced from speakers' descriptions — not independently verified in this transcript.</p>
+      <div class="case-grid">
+        <div class="case-card">
+          <div class="case-name">Macquarie Bank <span class="case-tag">Australia</span></div>
+          <ul class="case-points">
+            <li>Rolled out Gemini Enterprise to all retail bank employees (2025)</li>
+            <li>Use cases: document summarisation, research, content drafting</li>
+            <li>99% of staff completed generative AI training; ~3,000 attended demos</li>
+            <li>Building personal and enterprise AI agents for code generation & customer engagement</li>
+            <li>Leadership pursuing Google Cloud Generative AI certification</li>
+          </ul>
+        </div>
+        <div class="case-card">
+          <div class="case-name">Airwallex <span class="case-tag">Global / APAC</span></div>
+          <ul class="case-points">
+            <li>Unified platform gives AI full visibility across currencies and entities</li>
+            <li>AI agents manage invoicing, treasury, and policy checks</li>
+            <li>AI lifts payment acceptance rates; reduces false declines via live issuer signals</li>
+            <li>"AI practitioner" culture — engineering interviews focus on AI usage, not algorithms</li>
+            <li>Embedded AI assistant with agentic architecture guiding customers through platform tasks</li>
+          </ul>
+        </div>
+        <div class="case-card">
+          <div class="case-name">Hang Seng Bank <span class="case-tag">Hong Kong</span></div>
+          <ul class="case-points">
+            <li>Generative AI Centre of Excellence launched code conversion & smart teller service</li>
+            <li>Smart teller reduces customer service time by up to 50%</li>
+            <li>Mobile app: account opening in 15 min, loan approval in 10 seconds</li>
+            <li>First use of generative AI for Hang Seng Index free-float adjustment factor calculation</li>
+            <li>Partnership with Cyberport for Index Innovation Lab</li>
+          </ul>
+        </div>
+        <div class="case-card">
+          <div class="case-name">Cristando Labs <span class="case-tag">APAC</span> <span class="ambiguous">details limited</span></div>
+          <ul class="case-points">
+            <li>Full AI focus on customer service and omnichannel marketing</li>
+            <li>AI orchestrates customer enquiry handling and data-to-action conversion</li>
+            <li>System learns from existing cases to autonomously create next-case logic</li>
+          </ul>
+        </div>
+        <div class="case-card">
+          <div class="case-name">CIMB Niaga Indonesia <span class="case-tag">Indonesia</span></div>
+          <ul class="case-points">
+            <li>Indonesia's 2nd-largest private bank; advanced AI adoption via partnerships</li>
+            <li>Internal AI Centre of Excellence with its own governance model</li>
+            <li>Collaborating with Google Cloud and other partners</li>
+            <li>AI used to empower employees and personalise customer insights</li>
+          </ul>
+        </div>
+        <div class="case-card">
+          <div class="case-name">MDQ <span class="case-tag">Global FinTech</span></div>
+          <ul class="case-points">
+            <li>Specialises in multi-currency pricing and cross-border payments</li>
+            <li>Using generative AI and ML for compliance management</li>
+            <li>Demonstrating AI application in cross-border regulatory tasks</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notable Quotes -->
+  <div class="section" id="quotes">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-title-row">
+        <div class="section-icon" style="background:#DBEAFE;">💡</div>
+        <h2>Notable Quotes</h2>
+        <span class="section-count">5 highlights</span>
+      </div>
+      <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="section-body">
+      <div class="quote-grid">
+        <div class="quote-card">
+          <div class="quote-mark">"</div>
+          <div class="quote-text">The question is no longer can we get started with AI, but it's really what value, what ROI are we realizing from the initiatives that we have already got going.</div>
+          <div class="quote-attr"><span class="speaker-tag speaker-dario">Dario</span> ~07:00</div>
+        </div>
+        <div class="quote-card">
+          <div class="quote-mark">"</div>
+          <div class="quote-text">The objective of the pilot should not be simply to prove a technology or that it works. It should be to prove the business case.</div>
+          <div class="quote-attr"><span class="speaker-tag speaker-farouk">Farouk</span> ~19:33</div>
+        </div>
+        <div class="quote-card">
+          <div class="quote-mark">"</div>
+          <div class="quote-text">AI doesn't automatically guarantee cost reduction. AI only pays off when the underlying data is really structured to support it.</div>
+          <div class="quote-attr"><span class="speaker-tag speaker-eva">Eva</span> ~50:52</div>
+        </div>
+        <div class="quote-card">
+          <div class="quote-mark">"</div>
+          <div class="quote-text">It's very tempting to only focus on what to build, but I like to put exactly the same amount of emphasis on what not to build — because ultimately this is what strategy is all about.</div>
+          <div class="quote-attr"><span class="speaker-tag speaker-dario">Dario</span> ~16:20</div>
+        </div>
+        <div class="quote-card">
+          <div class="quote-mark">"</div>
+          <div class="quote-text">In many organisations, AI scaling is now becoming much more about change management and governance than about technology itself.</div>
+          <div class="quote-attr"><span class="speaker-tag speaker-farouk">Farouk</span> ~23:16</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Open Questions -->
+  <div class="section" id="openqs">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-title-row">
+        <div class="section-icon" style="background:#FEF3C7;">❓</div>
+        <h2>Open Questions / Unresolved Items</h2>
+        <span class="section-count">5 items</span>
+      </div>
+      <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="section-body">
+      <ul class="question-list">
+        <li><span class="q-icon">⚖️</span><div><strong>Regulatory compliance of AI outputs:</strong> How do organisations in regulated APAC markets (banking, insurance) formally validate AI-generated decisions for regulatory submission? Touched on briefly but not fully resolved — follow-up conversations encouraged.</div></li>
+        <li><span class="q-icon">🔗</span><div><strong>Legacy integration depth in pilots:</strong> Speakers acknowledged pilots often omit full integration. The transition point — when to bring live integrations into a pilot — was not precisely defined. <span class="ambiguous">ambiguous from transcript</span></div></li>
+        <li><span class="q-icon">💰</span><div><strong>Outcome-based pricing mechanics:</strong> The shift was noted as a trend, but how outcomes are defined, measured, and enforced contractually was not elaborated in this session.</div></li>
+        <li><span class="q-icon">🏗️</span><div><strong>Build vs. buy decision criteria:</strong> Briefly mentioned as an important factor (with CIMB Niaga as a partnership-based example), but a formal framework was deferred to slides that were not reached in the Q&A.</div></li>
+        <li><span class="q-icon">📊</span><div><strong>Poll results:</strong> Speakers indicated they would share full poll results later in the session but the transcript does not confirm this occurred — results may have been shared informally or off-transcript. <span class="ambiguous">unclear</span></div></li>
+      </ul>
+    </div>
+  </div>
+
+</main>
+</div>
+
+<!-- Mobile TOC button -->
+<button class="mobile-toc-btn" id="tocBtn" onclick="toggleTOCDrawer()">
+  ☰ Contents
+</button>
+<div class="toc-drawer" id="tocDrawer">
+  <a href="#exec" onclick="closeTOCDrawer()">Executive Summary</a>
+  <a href="#attendees" onclick="closeTOCDrawer()">Attendees</a>
+  <a href="#decisions" onclick="closeTOCDrawer()">Key Decisions</a>
+  <a href="#actions" onclick="closeTOCDrawer()">Action Items</a>
+  <a href="#topics" onclick="closeTOCDrawer()">Discussion Topics</a>
+  <a href="#casestudies" onclick="closeTOCDrawer()">Case Studies</a>
+  <a href="#quotes" onclick="closeTOCDrawer()">Notable Quotes</a>
+  <a href="#openqs" onclick="closeTOCDrawer()">Open Questions</a>
+</div>
+
+<script>
+  // ── Section toggle ──
+  function toggleSection(header) {
+    const section = header.closest('.section');
+    section.classList.toggle('open');
+  }
+
+  // ── Topic toggle ──
+  function toggleTopic(heading) {
+    heading.classList.toggle('open');
+  }
+
+  // ── Read more toggle ──
+  function toggleDetail(btn) {
+    const detail = btn.nextElementSibling;
+    const isOpen = detail.classList.contains('open');
+    detail.classList.toggle('open');
+    btn.textContent = isOpen ? 'Read more ›' : 'Read less ‹';
+  }
+
+  // ── Checkbox toggle ──
+  function toggleCheck(el) {
+    el.classList.toggle('checked');
+    const textEl = el.closest('tr').querySelector('.action-text');
+    textEl.classList.toggle('done');
+  }
+
+  // ── Mobile TOC ──
+  function toggleTOCDrawer() {
+    document.getElementById('tocDrawer').classList.toggle('open');
+  }
+  function closeTOCDrawer() {
+    document.getElementById('tocDrawer').classList.remove('open');
+  }
+
+  // ── Active nav link on scroll ──
+  const sections = ['exec','attendees','decisions','actions','topics','casestudies','quotes','openqs'];
+  const navLinks = document.querySelectorAll('.nav-link');
+  function updateActive() {
+    let current = 'exec';
+    for (const id of sections) {
+      const el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top < 120) current = id;
+    }
+    navLinks.forEach(l => {
+      l.classList.toggle('active', l.getAttribute('href') === '#' + current);
+    });
+  }
+  window.addEventListener('scroll', updateActive, { passive: true });
+
+  // ── Search / highlight ──
+  const searchInput = document.getElementById('searchInput');
+  const searchCount = document.getElementById('searchCount');
+  const mainEl = document.getElementById('main');
+  let originalHTML = mainEl.innerHTML;
+
+  function escapeReg(s) {
+    return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  searchInput.addEventListener('input', function () {
+    const query = this.value.trim();
+
+    // Reset
+    mainEl.innerHTML = originalHTML;
+    // Re-bind events after HTML reset
+    rebindEvents();
+
+    if (!query || query.length < 2) {
+      searchCount.textContent = '';
+      return;
+    }
+
+    const re = new RegExp('(' + escapeReg(query) + ')', 'gi');
+    let count = 0;
+
+    function walk(node) {
+      if (node.nodeType === 3) {
+        const text = node.textContent;
+        if (re.test(text)) {
+          const span = document.createElement('span');
+          span.innerHTML = text.replace(re, (m) => {
+            count++;
+            return '<mark class="highlight">' + m + '</mark>';
+          });
+          node.parentNode.replaceChild(span, node);
+        }
+      } else if (
+        node.nodeType === 1 &&
+        !['SCRIPT','STYLE','INPUT'].includes(node.tagName)
+      ) {
+        Array.from(node.childNodes).forEach(walk);
+      }
+    }
+
+    walk(mainEl);
+    searchCount.textContent = count > 0 ? count + ' match' + (count !== 1 ? 'es' : '') : 'No matches';
+
+    // Auto-expand sections with matches
+    document.querySelectorAll('.section').forEach(s => {
+      if (s.querySelector('mark.highlight') && !s.classList.contains('open')) {
+        s.classList.add('open');
+      }
+    });
+    document.querySelectorAll('.topic-detail').forEach(d => {
+      if (d.querySelector('mark.highlight') && !d.classList.contains('open')) {
+        d.classList.add('open');
+        const btn = d.previousElementSibling;
+        if (btn && btn.classList.contains('read-more-btn')) btn.textContent = 'Read less ‹';
+      }
+    });
+  });
+
+  function rebindEvents() {
+    // Events are inline, no re-binding needed for onclick attributes
+    // But we update originalHTML after first paint only
+  }
+
+  // Capture original HTML after page is ready
+  window.addEventListener('load', () => {
+    originalHTML = mainEl.innerHTML;
+  });
+</script>
+</body>
+</html>
